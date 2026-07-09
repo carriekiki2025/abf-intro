@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABF — Company Introduction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #fafaf8;
+            color: #1a1a1a;
+            line-height: 1.75;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            position: relative;
+            padding: 80px 40px 60px;
+            background: linear-gradient(160deg, #2c1810 0%, #4a2c1a 40%, #6b3a2a 100%);
+            color: white;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 { font-size: 2.6em; font-weight: 700; letter-spacing: -1px; margin-bottom: 6px; }
+        .hero .sub { font-size: 1.05em; font-weight: 300; opacity: 0.7; }
+        .hero .badge {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 6px 16px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 6px;
+            font-size: 0.82em;
+            letter-spacing: 0.5px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* ── Container ── */
+        .container { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
+
+        /* ── Sections ── */
+        h2 {
+            font-size: 1.4em; font-weight: 700; color: #2c1810;
+            margin: 56px 0 24px; display: flex; align-items: center; gap: 12px;
+        }
+        h2 .num {
+            width: 32px; height: 32px; background: #2c1810; color: white;
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            font-size: 0.75em; font-weight: 700; flex-shrink: 0;
+        }
+        h3 { font-size: 1.1em; font-weight: 600; color: #4a2c1a; margin: 36px 0 12px; }
+        p { margin-bottom: 14px; }
+        .cn { color: #777; font-size: 0.92em; margin-top: -8px; margin-bottom: 16px; }
+
+        /* ── Key Facts ── */
+        .facts {
+            background: white; border-radius: 14px; padding: 20px 24px; margin: 16px 0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.03);
+        }
+        .facts ul { list-style: none; }
+        .facts li { padding: 8px 0; border-bottom: 1px solid #f2f0ed; font-size: 0.93em; display: flex; gap: 8px; }
+        .facts li:last-child { border-bottom: none; }
+        .facts li strong { color: #2c1810; min-width: 160px; }
+
+        /* ── Analogy ── */
+        .analogy {
+            background: #f7f3ee; border-radius: 10px; padding: 14px 20px;
+            margin: 16px 0; font-size: 0.93em; color: #5a4030;
+        }
+        .analogy em { font-style: normal; font-weight: 600; color: #2c1810; }
+
+        /* ── Tables ── */
+        table {
+            width: 100%; border-collapse: collapse; margin: 16px 0; background: white;
+            border-radius: 14px; overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.03);
+        }
+        thead { background: #2c1810; color: white; }
+        th { padding: 12px 18px; text-align: left; font-weight: 600; font-size: 0.85em; }
+        td { padding: 11px 18px; border-bottom: 1px solid #f2f0ed; font-size: 0.92em; }
+        tr:last-child td { border-bottom: none; }
+        .brand-td { font-weight: 600; color: #2c1810; white-space: nowrap; }
+
+        /* ── Segment Cards ── */
+        .segment-card {
+            background: white; border-radius: 16px; overflow: hidden; margin: 24px 0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04), 0 6px 24px rgba(0,0,0,0.05);
+            display: grid; grid-template-columns: 220px 1fr;
+        }
+        .segment-img {
+            background-size: cover; background-position: center; position: relative;
+        }
+        .segment-img .overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 16px; background: linear-gradient(transparent, rgba(0,0,0,0.65));
+            color: white;
+        }
+        .segment-img .overlay .tag { font-size: 0.7em; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; }
+        .segment-img .overlay .seg-name { font-size: 1.1em; font-weight: 700; }
+        .segment-body { padding: 24px 28px; }
+        .segment-header { display: none; }
+
+        /* ── Org Chart ── */
+        .org-hq-card {
+            background: linear-gradient(135deg, #2c1810, #5a3520);
+            color: white; border-radius: 14px; padding: 24px 32px;
+            text-align: center; max-width: 420px; margin: 0 auto;
+        }
+        .org-hq-card h4 { font-size: 1.15em; font-weight: 700; }
+        .org-hq-card .meta { font-size: 0.82em; opacity: 0.7; margin-top: 4px; }
+        .org-connector { display: flex; justify-content: center; padding: 8px 0; }
+        .org-connector .line-v { width: 2px; height: 24px; background: #d4ccc4; }
+        .org-connector .line-h { width: 80%; height: 2px; background: #d4ccc4; position: relative; margin-top: -13px; }
+        .org-segments { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 8px; }
+        .org-seg {
+            background: white; border-radius: 12px; padding: 20px 16px;
+            text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            border-top: 4px solid #d4ccc4; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .org-seg:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+        .org-seg .icon { font-size: 2em; margin-bottom: 8px; }
+        .org-seg .seg-title { font-weight: 700; font-size: 0.88em; color: #2c1810; margin-bottom: 4px; }
+        .org-seg .seg-sub { font-size: 0.76em; color: #888; line-height: 1.4; }
+        .org-seg:nth-child(1) { border-top-color: #2563a0; }
+        .org-seg:nth-child(2) { border-top-color: #b45309; }
+        .org-seg:nth-child(3) { border-top-color: #1a7a3a; }
+        .org-seg:nth-child(4) { border-top-color: #b91c1c; }
+        .org-seg:nth-child(5) { border-top-color: #7c3aed; }
+
+        /* ── Summary ── */
+        .summary {
+            background: linear-gradient(160deg, #2c1810, #5a3520);
+            color: white; padding: 40px; border-radius: 18px;
+            margin: 40px 0; text-align: center;
+        }
+        .summary p { color: rgba(255,255,255,0.88); font-size: 1.02em; }
+        .summary .cn { color: rgba(255,255,255,0.55); }
+        .summary .welcome { font-size: 1.8em; font-weight: 700; margin-top: 24px; color: white; }
+
+        /* ── Footer ── */
+        .footer { text-align: center; padding: 32px 24px; color: #aaa; font-size: 0.8em; }
+
+        @media (max-width: 768px) {
+            .segment-card { grid-template-columns: 1fr; }
+            .segment-img { height: 180px; }
+            .org-segments { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-inner">
+        <h1>Associated British Foods</h1>
+        <div class="sub">Company Introduction · 公司介绍</div>
+        <div class="badge">FTSE 100 · LSE: ABF · Est. 1935</div>
+    </div>
+</div>
+
+<div class="container">
+
+    <h2><span class="num">1</span> What is ABF? / ABF是什么？</h2>
+
+    <p>Associated British Foods plc (ABF) is a British multinational food, ingredients, and retail group listed on the London Stock Exchange (FTSE 100). It has been on the LSE since <strong>1935</strong> — that's over 90 years.</p>
+    <p class="cn">ABF（联合食品集团）是一家英国跨国食品、原料及零售企业，在伦敦证券交易所上市（FTSE 100成分股）。1935年上市至今已超过90年。</p>
+
+    <table>
+        <thead><tr><th>Item / 项目</th><th>Detail / 内容</th></tr></thead>
+        <tbody>
+            <tr><td>Founded / 成立</td><td>1935 (LSE listing / LSE上市)</td></tr>
+            <tr><td>Headquarters / 总部</td><td>London, UK / 英国伦敦</td></tr>
+            <tr><td>Stock code / 股票代码</td><td>ABF.L</td></tr>
+            <tr><td>Market cap / 市值</td><td>approx. £14 billion / 约140亿英镑</td></tr>
+            <tr><td>Employees / 员工</td><td>138,000+ / 13.8万人</td></tr>
+            <tr><td>Countries / 国家</td><td>56</td></tr>
+            <tr><td>Major shareholder / 大股东</td><td>Weston family — 54.5% / Weston家族持股54.5%</td></tr>
+        </tbody>
+    </table>
+
+    <p>The Weston family's long-term ownership means ABF is not driven by short-term share price pressure. They invest for decades, not quarters.</p>
+    <p class="cn">Weston家族长期控股，意味着ABF不会被短期股价压力左右。他们以几十年为单位做投资决策，而不是看季度报表。</p>
+
+    <h2><span class="num">2</span> What Does ABF Do? / ABF做什么？</h2>
+
+    <p>ABF runs <strong>five very different businesses</strong> — from fast fashion to yeast manufacturing.</p>
+    <p class="cn">ABF经营着<strong>五个完全不同的业务</strong>——从快时尚服装到酵母制造。</p>
+
+    <!-- Retail -->
+    <div class="segment-card">
+        <div class="segment-img" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80');">
+            <div class="overlay">
+                <div class="tag">Retail</div>
+                <div class="seg-name">Primark</div>
+            </div>
+        </div>
+        <div class="segment-body">
+            <p>Primark is a fast-fashion retailer with <strong>473 stores</strong> across 17 countries. It does <strong>not</strong> manufacture clothing — it designs, sources, and sells.</p>
+            <p class="cn">Primark是一家快时尚零售商，在17个国家拥有473家门店。它不自己生产衣服——负责设计、采购和销售。</p>
+            <div class="facts">
+                <ul>
+                    <li><strong>Revenue / 营收</strong> approx. £9.5bn / 约95亿英镑</li>
+                    <li><strong>Operating margin</strong> approx. 12%</li>
+                    <li><strong>Core metric / 核心指标</strong> sales per square foot / 每平方英尺销售额</li>
+                    <li><strong>Staff / 员工</strong> 83,000+</li>
+                    <li><strong>Key cost / 主要成本</strong> rent and staff / 租金和人工</li>
+                </ul>
+            </div>
+            <div class="analogy"><em>Think of it as / 理解为:</em> A UK version of H&M, but cheaper and without online shopping. / 英国版H&M，更便宜，不做网购。</div>
+        </div>
+    </div>
+
+    <!-- Grocery -->
+    <div class="segment-card">
+        <div class="segment-img" style="background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80');">
+            <div class="overlay">
+                <div class="tag">Grocery</div>
+                <div class="seg-name">Food Brands</div>
+            </div>
+        </div>
+        <div class="segment-body">
+            <p>ABF owns some of the UK's best-known food brands:</p>
+            <p class="cn">ABF旗下拥有多个英国知名食品品牌：</p>
+            <table style="margin: 8px 0;">
+                <thead><tr><th>Brand / 品牌</th><th>What it makes / 产品</th></tr></thead>
+                <tbody>
+                    <tr><td class="brand-td">Kingsmill</td><td>Sliced bread / 切片面包</td></tr>
+                    <tr><td class="brand-td">Twinings</td><td>Tea, est. 1706 / 茶叶，始于1706年</td></tr>
+                    <tr><td class="brand-td">Ovaltine</td><td>Malt drink / 麦芽饮品（阿华田）</td></tr>
+                    <tr><td class="brand-td">Patak's / Blue Dragon</td><td>Asian sauces / 亚洲酱料</td></tr>
+                    <tr><td class="brand-td">Ryvita</td><td>Crispbread / 脆饼</td></tr>
+                    <tr><td class="brand-td">Mazola</td><td>Corn oil / 玉米油（美国）</td></tr>
+                </tbody>
+            </table>
+            <div class="facts">
+                <ul>
+                    <li><strong>Revenue / 营收</strong> approx. £4.1bn / 约41亿英镑</li>
+                    <li><strong>Operating margin</strong> approx. 11%</li>
+                    <li><strong>Key constraint / 约束</strong> bakery oven hours / 烘焙炉工时</li>
+                </ul>
+            </div>
+            <div class="analogy"><em>Think of it as / 理解为:</em> A UK food manufacturer that makes things you buy in supermarkets. / 一家英国食品制造商，生产你在超市买的东西。</div>
+        </div>
+    </div>
+
+    <!-- Ingredients -->
+    <div class="segment-card">
+        <div class="segment-img" style="background-image: url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&q=80');">
+            <div class="overlay">
+                <div class="tag">Ingredients</div>
+                <div class="seg-name">AB Mauri</div>
+            </div>
+        </div>
+        <div class="segment-body">
+            <p>AB Mauri is a <strong>global yeast and baking ingredients</strong> business across 30+ countries.</p>
+            <p class="cn">AB Mauri是一家全球性酵母和烘焙原料企业，在30多个国家运营。</p>
+            <div class="facts">
+                <ul>
+                    <li><strong>Revenue / 营收</strong> approx. £2.0bn / 约20亿英镑</li>
+                    <li><strong>Operating margin</strong> approx. 11%</li>
+                    <li><strong>Key constraint / 约束</strong> fermentation tank capacity / 发酵罐容量</li>
+                    <li><strong>Products / 产品</strong> yeast, enzymes, specialty ingredients / 酵母、酶、特种原料</li>
+                </ul>
+            </div>
+            <div class="analogy"><em>Think of it as / 理解为:</em> A factory that grows yeast in giant tanks, then sells it to bakeries and breweries worldwide. / 在巨型罐中培养酵母，卖给全球面包厂和啤酒厂。</div>
+        </div>
+    </div>
+
+    <!-- Sugar -->
+    <div class="segment-card">
+        <div class="segment-img" style="background-image: url('https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80');">
+            <div class="overlay">
+                <div class="tag">Sugar</div>
+                <div class="seg-name">British Sugar</div>
+            </div>
+        </div>
+        <div class="segment-body">
+            <p>ABF is <strong>Britain's largest sugar producer</strong> with four sugar beet factories in the UK.</p>
+            <p class="cn">ABF通过British Sugar成为英国最大的食糖生产商，在英国运营四家甜菜糖厂。</p>
+            <div class="facts">
+                <ul>
+                    <li><strong>Revenue / 营收</strong> approx. £2.5bn / 约25亿英镑</li>
+                    <li><strong>Operating margin</strong> approx. 8% (volatile / 波动大)</li>
+                    <li><strong>Key constraint / 约束</strong> campaign season: 160 days/year, 24/7 / 榨季：每年160天全天候</li>
+                    <li><strong>Products / 产品</strong> sugar, electricity, animal feed / 糖、电力、饲料</li>
+                    <li><strong>Illovo</strong> Africa — JSE listed subsidiary / 非洲上市子公司</li>
+                    <li><strong>Vivergo</strong> — 50% JV / 50%合资企业</li>
+                </ul>
+            </div>
+            <div class="analogy"><em>Think of it as / 理解为:</em> A seasonal factory that squeezes sugar out of beets, then sells everything — sugar, power, feed, even soil. / 季节性工厂，从甜菜榨糖，能卖的全卖。</div>
+        </div>
+    </div>
+
+    <!-- Agriculture -->
+    <div class="segment-card">
+        <div class="segment-img" style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80');">
+            <div class="overlay">
+                <div class="tag">Agriculture</div>
+                <div class="seg-name">AB Agri</div>
+            </div>
+        </div>
+        <div class="segment-body">
+            <p>ABF's agriculture business includes <strong>Frontier Agriculture</strong> — a 50/50 JV with Cargill, the world's largest agricultural commodity trader.</p>
+            <p class="cn">农业业务包括Frontier Agriculture——与全球最大农产品贸易商Cargill各持50%的合资企业。</p>
+            <div class="facts">
+                <ul>
+                    <li><strong>Revenue / 营收</strong> approx. £1.6bn / 约16亿英镑</li>
+                    <li><strong>Operating margin</strong> approx. 2-3%</li>
+                    <li><strong>Key constraint / 约束</strong> grain storage, commodity prices, weather / 粮仓容量、价格、天气</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <h2><span class="num">3</span> Financial Highlights / 关键财务数据</h2>
+
+    <table>
+        <thead><tr><th>Metric / 指标</th><th>FY2025</th><th>FY2024</th></tr></thead>
+        <tbody>
+            <tr><td>Group revenue / 集团营收</td><td>approx. £20.5bn</td><td>£20.1bn</td></tr>
+            <tr><td>Adjusted operating profit / 调整后营业利润</td><td>approx. £2.1bn</td><td>£2.0bn</td></tr>
+            <tr><td>Operating margin / 营业利润率</td><td>approx. 10%</td><td>10.0%</td></tr>
+            <tr><td>Adjusted EPS / 调整后每股收益</td><td>approx. 135p</td><td>approx. 150p</td></tr>
+            <tr><td>Dividend per share / 每股股息</td><td>90.0p</td><td>82.0p</td></tr>
+            <tr><td>Free cash flow / 自由现金流</td><td>£648m</td><td>—</td></tr>
+            <tr><td>Net cash (ex-leases) / 净现金</td><td>£1.04bn</td><td>—</td></tr>
+            <tr><td>ROACE / 已动用资本回报率</td><td>18.1%</td><td>—</td></tr>
+        </tbody>
+    </table>
+
+    <h2><span class="num">4</span> Company Structure / 集团架构</h2>
+
+    <div class="org-wrap">
+        <div class="org-hq-card">
+            <h4>Associated British Foods plc</h4>
+            <div class="meta">英国 · FTSE 100 · 13.8万+员工</div>
+        </div>
+        <div class="org-connector"><div class="line-v"></div></div>
+        <div class="org-connector"><div class="line-h"></div></div>
+        <div class="org-segments">
+            <div class="org-seg">
+                <div class="icon">👗</div>
+                <div class="seg-title">零售 Retail</div>
+                <div class="seg-sub">Primark<br>473家门店 · 17个国家</div>
+            </div>
+            <div class="org-seg">
+                <div class="icon">🍞</div>
+                <div class="seg-title">食品杂货 Grocery</div>
+                <div class="seg-sub">Kingsmill · Twinings<br>Ovaltine · Patak's</div>
+            </div>
+            <div class="org-seg">
+                <div class="icon">🧪</div>
+                <div class="seg-title">原料 Ingredients</div>
+                <div class="seg-sub">AB Mauri<br>酵母 · 30+国家</div>
+            </div>
+            <div class="org-seg">
+                <div class="icon">🍬</div>
+                <div class="seg-title">糖业 Sugar</div>
+                <div class="seg-sub">British Sugar · Illovo<br>英国4家工厂</div>
+            </div>
+            <div class="org-seg">
+                <div class="icon">🌾</div>
+                <div class="seg-title">农业 Agriculture</div>
+                <div class="seg-sub">AB Agri · Frontier<br>与Cargill 50%合资</div>
+            </div>
+        </div>
+    </div>
+
+    <h2><span class="num">5</span> Summary / 总结</h2>
+
+    <div class="summary">
+        <p>ABF is not a brand you will recognise. But it is a company that <strong>makes and sells things you use every day</strong> — bread for your breakfast, tea for your cup, sugar for your coffee, yeast for your food, and clothes for your wardrobe.</p>
+        <p class="cn">ABF不是一个你听说过的品牌。但它是一家生产和销售你每天都在用的东西的公司——早餐的面包、杯子里的茶、咖啡里的糖、食物里的酵母，还有衣柜里的衣服。</p>
+        <br>
+        <p>Over the next year, you will study this company in depth: how it manages costs, how it plans production, how it records transactions, and how it presents its financial statements to investors.</p>
+        <p class="cn">在接下来的一年里，你将深入学习这家公司：它如何管理成本、如何规划生产、如何记录交易、以及如何向投资者呈现财务报表。</p>
+        <br>
+        <p>All using <strong>real data from one real company</strong>.</p>
+        <div class="welcome">Welcome to ABF.</div>
+    </div>
+
+    <div class="footer">
+        Source / 数据来源: ABF Annual Reports 2023/2024/2025, Interim Results, LSE RNS<br>
+        Prepared for 24BA teaching purposes
+    </div>
+
+</div>
+
+</body>
+</html>
